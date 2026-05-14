@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>납품일정 두레이 매칭 시스템</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📦 납품일정 두레이 매칭</h1>
+      <p class="subtitle">납품일정 이미지를 업로드하면 두레이 업무와 자동으로 매칭합니다</p>
+    </header>
+
+    <!-- 업로드 영역 -->
+    <section class="card upload-section">
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="upload-icon">🖼️</div>
+        <p>납품일정 이미지를 여기에 드래그하거나 클릭하여 업로드</p>
+        <span class="upload-hint">PNG, JPG, WEBP 지원</span>
+      </div>
+      <img id="previewImg" class="preview-img hidden" alt="미리보기" />
+
+      <div class="date-row">
+        <label for="targetDate">조회 날짜</label>
+        <input type="date" id="targetDate" />
+        <button id="btnAnalyze" class="btn btn-primary" disabled>
+          🔍 이미지 분석 및 매칭 시작
+        </button>
+      </div>
+    </section>
+
+    <!-- 진행 상태 -->
+    <div id="progressArea" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <p id="progressMsg" class="progress-msg">준비 중...</p>
+    </div>
+
+    <!-- 결과 테이블 -->
+    <section id="resultSection" class="hidden">
+      <div class="result-header">
+        <h2>매칭 결과</h2>
+        <span id="resultCount" class="badge"></span>
+      </div>
+      <div id="matchList"></div>
+    </section>
+  </div>
+
+  <!-- 납품완료 모달 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>납품 완료 처리</h3>
+      <p id="modalTaskTitle" class="modal-task-title"></p>
+      <label for="assigneeInput">담당 영업자 이름</label>
+      <input type="text" id="assigneeInput" placeholder="예: 송인용" />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button class="btn btn-success" onclick="confirmComplete()">✅ 납품 완료 확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
