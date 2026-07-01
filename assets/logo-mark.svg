@@ -1,0 +1,26 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KIAT symbol">
+  <defs>
+    <linearGradient id="kiatStroke" x1="20" y1="180" x2="180" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B3D91"/>
+      <stop offset="1" stop-color="#1B6FAE"/>
+    </linearGradient>
+    <linearGradient id="kiatHex" x1="100" y1="10" x2="100" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B3D91"/>
+      <stop offset="1" stop-color="#123C69"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagon frame: represents industry / manufacturing / structural precision -->
+  <polygon points="100,12 176.2,56 176.2,144 100,188 23.8,144 23.8,56"
+           fill="none" stroke="url(#kiatHex)" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- K monogram: ascending strokes symbolize advancement / growth -->
+  <g stroke="url(#kiatStroke)" stroke-width="16" stroke-linecap="round">
+    <line x1="75" y1="60" x2="75" y2="140"/>
+    <line x1="75" y1="100" x2="132" y2="57"/>
+    <line x1="75" y1="100" x2="132" y2="143"/>
+  </g>
+
+  <!-- Innovation node: the point of breakthrough at the tip of ascent -->
+  <circle cx="136" cy="52" r="11" fill="#00B8B0"/>
+</svg>
